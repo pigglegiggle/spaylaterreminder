@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Icon Generator</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: #f5f5f5;
+            font-family: Arial, sans-serif;
+            padding: 2rem;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h1 {
+            color: #ee4d2d;
+            margin-bottom: 1rem;
+        }
+        .instructions {
+            background: #fff9f0;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            text-align: left;
+        }
+        .instructions ol {
+            margin: 0.5rem 0;
+            padding-left: 1.5rem;
+        }
+        .instructions li {
+            margin: 0.5rem 0;
+        }
+        canvas {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        button {
+            background: #ee4d2d;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin: 0.5rem;
+        }
+        button:hover {
+            background: #d73211;
+        }
+        .note {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Icon Generator</h1>
+        <p>สร้างไอคอนสำหรับ Shopee Spaylater Manager</p>
+        
+        <div class="instructions">
+            <strong>วิธีใช้:</strong>
+            <ol>
+                <li>กดปุ่ม "Generate 192x192" และ "Generate 512x512"</li>
+                <li>ดาวน์โหลดภาพทั้งสองขนาด</li>
+                <li>เปลี่ยนชื่อเป็น <code>icon-192.png</code> และ <code>icon-512.png</code></li>
+                <li>ใส่ไฟล์ทั้งสองในโฟลเดอร์เดียวกับ index.html</li>
+            </ol>
+        </div>
+
+        <canvas id="canvas192" width="192" height="192"></canvas>
+        <br>
+        <button onclick="generateIcon(192)">Generate 192x192</button>
+        <button onclick="downloadIcon(192)">Download 192x192</button>
+        
+        <br><br>
+        
+        <canvas id="canvas512" width="512" height="512"></canvas>
+        <br>
+        <button onclick="generateIcon(512)">Generate 512x512</button>
+        <button onclick="downloadIcon(512)">Download 512x512</button>
+        
+        <p class="note">
+            💡 หากไม่ต้องการสร้างไอคอน แอพจะยังใช้งานได้ปกติ แต่ไม่มีไอคอนเมื่อติดตั้งเป็น PWA
+        </p>
+    </div>
+
+    <script>
+        function generateIcon(size) {
+            const canvas = document.getElementById(`canvas${size}`);
+            const ctx = canvas.getContext('2d');
+            
+            // Clear canvas
+            ctx.clearRect(0, 0, size, size);
+            
+            // Background gradient
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#ee4d2d');
+            gradient.addColorStop(1, '#ff6b35');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, size, size);
+            
+            // Card
+            const cardScale = size / 512;
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+            roundRect(ctx, 80*cardScale, 120*cardScale, 352*cardScale, 220*cardScale, 20*cardScale);
+            
+            // Magnetic stripe
+            ctx.fillStyle = '#333';
+            ctx.fillRect(80*cardScale, 160*cardScale, 352*cardScale, 40*cardScale);
+            
+            // Card chip
+            ctx.fillStyle = '#FFD700';
+            roundRect(ctx, 110*cardScale, 230*cardScale, 60*cardScale, 50*cardScale, 8*cardScale);
+            ctx.fillStyle = '#FFA500';
+            roundRect(ctx, 115*cardScale, 235*cardScale, 50*cardScale, 40*cardScale, 4*cardScale);
+            
+            // Text "Spaylater"
+            ctx.fillStyle = '#ee4d2d';
+            ctx.font = `bold ${48*cardScale}px Arial, sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('Spaylater', size/2, 310*cardScale);
+            
+            // Bell icon (notification)
+            ctx.fillStyle = 'white';
+            ctx.beginPath();
+            ctx.arc(400*cardScale, 440*cardScale, 50*cardScale, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Bell shape
+            ctx.fillStyle = '#ee4d2d';
+            ctx.beginPath();
+            ctx.moveTo(400*cardScale, 410*cardScale);
+            ctx.bezierCurveTo(390*cardScale, 410*cardScale, 385*cardScale, 415*cardScale, 385*cardScale, 425*cardScale);
+            ctx.lineTo(385*cardScale, 440*cardScale);
+            ctx.bezierCurveTo(385*cardScale, 450*cardScale, 390*cardScale, 455*cardScale, 400*cardScale, 455*cardScale);
+            ctx.bezierCurveTo(410*cardScale, 455*cardScale, 415*cardScale, 450*cardScale, 415*cardScale, 440*cardScale);
+            ctx.lineTo(415*cardScale, 425*cardScale);
+            ctx.bezierCurveTo(415*cardScale, 415*cardScale, 410*cardScale, 410*cardScale, 400*cardScale, 410*cardScale);
+            ctx.fill();
+            
+            // Bell clapper
+            ctx.beginPath();
+            ctx.arc(400*cardScale, 460*cardScale, 5*cardScale, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Bell bottom
+            ctx.strokeStyle = '#ee4d2d';
+            ctx.lineWidth = 3*cardScale;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(380*cardScale, 445*cardScale);
+            ctx.lineTo(420*cardScale, 445*cardScale);
+            ctx.stroke();
+        }
+        
+        function roundRect(ctx, x, y, width, height, radius) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+            ctx.fill();
+        }
+        
+        function downloadIcon(size) {
+            const canvas = document.getElementById(`canvas${size}`);
+            const link = document.createElement('a');
+            link.download = `icon-${size}.png`;
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+        
+        // Generate icons on load
+        window.onload = () => {
+            generateIcon(192);
+            generateIcon(512);
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ee4d2d">
+    <title>Shopee Spaylater Manager</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💳 Shopee Spaylater</h1>
+            <p class="subtitle">จัดการและแจ้งเตือนการชำระเงิน</p>
+        </header>
+
+        <!-- ส่วนแสดงสรุปยอดเงิน -->
+        <div class="summary-card">
+            <div class="summary-item full-width">
+                <span class="label">ต้องจ่ายเดือนนี้</span>
+                <span class="amount total" id="totalAmount">฿0</span>
+            </div>
+        </div>
+
+        <!-- ส่วนเพิ่มรายการใหม่ -->
+        <div class="add-section">
+            <h2>เพิ่มรายการชำระ</h2>
+            <form id="addForm">
+                <div class="form-group">
+                    <label for="itemName">รายการ</label>
+                    <input type="text" id="itemName" placeholder="เช่น เสื้อผ้า, ของใช้" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="amount">จำนวนเงิน (฿)</label>
+                        <input type="number" id="amount" placeholder="0" min="1" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="installments">แผนผ่อน</label>
+                        <select id="installments" required>
+                            <option value="0">จ่ายเต็มเดือนหน้า</option>
+                            <option value="2">ผ่อน 2 เดือน</option>
+                            <option value="3">ผ่อน 3 เดือน</option>
+                            <option value="4">ผ่อน 4 เดือน</option>
+                            <option value="5">ผ่อน 5 เดือน</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="dueDay">วันที่ครบกำหนดชำระ (1-31)</label>
+                        <input type="number" id="dueDay" placeholder="เช่น 5, 15, 25" min="1" max="31" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="interestRate">ดอกเบี้ย (%)</label>
+                        <input type="number" id="interestRate" placeholder="0" min="0" max="100" step="0.1" value="0">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="reminderDays">แจ้งเตือนล่วงหน้า (วัน)</label>
+                    <select id="reminderDays">
+                        <option value="1">1 วัน</option>
+                        <option value="3" selected>3 วัน</option>
+                        <option value="5">5 วัน</option>
+                        <option value="7">7 วัน</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">เพิ่มรายการ</button>
+            </form>
+        </div>
+
+        <!-- ส่วนแสดงรายการ -->
+        <div class="items-section">
+            <div class="section-header">
+                <h2>รายการตามเดือน</h2>
+                <div class="header-buttons">
+                    <button id="testNotification" class="btn-test">🔔 ทดสอบแจ้งเตือน</button>
+                    <button id="enableNotifications" class="btn-notification" style="display: none;">
+                        🔔 เปิดการแจ้งเตือน
+                    </button>
+                </div>
+            </div>
+            <div id="monthsList" class="months-list">
+                <div class="empty-state">
+                    <p>ยังไม่มีรายการ</p>
+                    <p class="empty-hint">เพิ่มรายการแรกของคุณด้านบน</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Template สำหรับเดือน -->
+    <template id="monthTemplate">
+        <div class="month-card" data-month-key="">
+            <div class="month-header" role="button" tabindex="0">
+                <div class="month-info">
+                    <h3 class="month-name"></h3>
+                    <div class="month-summary">
+                        <span class="month-total"></span>
+                        <span class="month-count"></span>
+                    </div>
+                </div>
+                <div class="month-toggle">▼</div>
+            </div>
+            <div class="month-items" style="display: none;">
+                <!-- รายการในเดือนนี้จะถูกเพิ่มที่นี่ -->
+            </div>
+        </div>
+    </template>
+
+    <!-- Template สำหรับรายการภายในเดือน -->
+    <template id="monthItemTemplate">
+        <div class="month-item" data-item-id="" data-installment-id="">
+            <div class="month-item-header">
+                <div class="month-item-info">
+                    <h4 class="month-item-name"></h4>
+                    <span class="month-item-installment"></span>
+                </div>
+                <span class="month-item-status"></span>
+            </div>
+            <div class="month-item-details">
+                <div class="month-item-amount"></div>
+                <div class="month-item-due">
+                    <span class="due-label">ครบกำหนด:</span>
+                    <span class="due-date"></span>
+                    <span class="days-left"></span>
+                </div>
+            </div>
+            <div class="month-item-actions">
+                <button class="btn-paid">จ่ายแล้ว ✓</button>
+                <button class="btn-delete-item">ลบรายการ</button>
+            </div>
+        </div>
+    </template>
+
+    <script src="app.js"></script>
+    <script>
+        // ลงทะเบียน Service Worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+                .then(reg => console.log('Service Worker registered'))
+                .catch(err => console.log('Service Worker registration failed'));
+        }
+    </script>
+</body>
+</html>

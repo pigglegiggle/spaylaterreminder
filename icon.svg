@@ -1,0 +1,94 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Gradient พื้นหลัง -->
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ee4d2d;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ff6b35;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Gradient การ์ด -->
+    <linearGradient id="cardGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f8f8f8;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Shadow -->
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="8"/>
+      <feOffset dx="0" dy="4" result="offsetblur"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.3"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- พื้นหลัง Gradient -->
+  <rect width="512" height="512" rx="110" fill="url(#bgGradient)"/>
+  
+  <!-- Decorative circles -->
+  <circle cx="450" cy="60" r="30" fill="white" opacity="0.1"/>
+  <circle cx="60" cy="450" r="40" fill="white" opacity="0.08"/>
+  <circle cx="480" cy="400" r="20" fill="white" opacity="0.12"/>
+  
+  <!-- การ์ดเครดิต -->
+  <g filter="url(#shadow)">
+    <rect x="90" y="140" width="332" height="200" rx="16" fill="url(#cardGradient)"/>
+    
+    <!-- แถบแม่เหล็ก -->
+    <rect x="90" y="175" width="332" height="35" fill="#2c3e50"/>
+    
+    <!-- Chip การ์ด -->
+    <g>
+      <rect x="115" y="230" width="50" height="42" rx="6" fill="#FFD700"/>
+      <rect x="119" y="234" width="42" height="34" rx="4" fill="#FFA500"/>
+      <line x1="125" y1="234" x2="125" y2="268" stroke="#FFD700" stroke-width="2"/>
+      <line x1="135" y1="234" x2="135" y2="268" stroke="#FFD700" stroke-width="2"/>
+      <line x1="155" y1="234" x2="155" y2="268" stroke="#FFD700" stroke-width="2"/>
+    </g>
+    
+    <!-- Card details -->
+    <rect x="115" y="285" width="45" height="6" rx="3" fill="#e0e0e0"/>
+    <rect x="115" y="298" width="65" height="6" rx="3" fill="#e0e0e0"/>
+    
+    <!-- โลโก้ Shopee สีส้ม -->
+    <text x="380" y="325" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#ee4d2d" text-anchor="end">Spaylater</text>
+  </g>
+  
+  <!-- ปฏิทิน/แจ้งเตือน -->
+  <g transform="translate(200, 360)">
+    <!-- วงกลมพื้นหลัง -->
+    <circle cx="56" cy="56" r="56" fill="white" opacity="0.95" filter="url(#shadow)"/>
+    
+    <!-- ไอคอนปฏิทิน -->
+    <rect x="28" y="32" width="56" height="48" rx="6" fill="none" stroke="#ee4d2d" stroke-width="4"/>
+    <line x1="28" y1="44" x2="84" y2="44" stroke="#ee4d2d" stroke-width="4"/>
+    <line x1="42" y1="28" x2="42" y2="38" stroke="#ee4d2d" stroke-width="4" stroke-linecap="round"/>
+    <line x1="70" y1="28" x2="70" y2="38" stroke="#ee4d2d" stroke-width="4" stroke-linecap="round"/>
+    
+    <!-- วันที่ในปฏิทิน -->
+    <text x="56" y="68" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#ee4d2d" text-anchor="middle">15</text>
+  </g>
+  
+  <!-- ระฆังแจ้งเตือน -->
+  <g transform="translate(310, 368)">
+    <!-- ระฆัง -->
+    <path d="M 30 60 Q 25 60 25 55 L 25 45 Q 25 30 30 25 Q 35 20 40 20 Q 45 20 50 25 Q 55 30 55 45 L 55 55 Q 55 60 50 60 Z" 
+          fill="white" stroke="#ee4d2d" stroke-width="3"/>
+    <path d="M 20 60 L 60 60" stroke="#ee4d2d" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="40" cy="66" r="4" fill="#ee4d2d"/>
+    
+    <!-- เส้นคลื่นแจ้งเตือน -->
+    <path d="M 15 40 Q 12 40 10 38" stroke="white" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.8"/>
+    <path d="M 12 50 Q 8 50 5 47" stroke="white" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.8"/>
+    <path d="M 65 40 Q 68 40 70 38" stroke="white" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.8"/>
+    <path d="M 68 50 Q 72 50 75 47" stroke="white" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.8"/>
+    
+    <!-- Badge notification (วาดทีหลังเพื่อให้อยู่ด้านบน) -->
+    <circle cx="52" cy="24" r="16" fill="#ff3333"/>
+    <text x="52" y="30" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white" text-anchor="middle">!</text>
+  </g>
+</svg>
